@@ -44,7 +44,7 @@ code {
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-slate-200;
   }
   body {
     @apply bg-background-default text-text-primary;
