@@ -1,0 +1,141 @@
+{
+  "identity": {
+    "name": "Hidden Hunger Mapper",
+    "persona": "E1 - The Anti-AI Designer",
+    "mission": "Convert invisible nutrient deficiencies into clear visual dashboards for government action and farmer empowerment.",
+    "tone": "Authoritative, Trustworthy, Data-Driven, Empathetic",
+    "aesthetics": {
+      "government": "Swiss & High-Contrast (Precision, Clarity, Density)",
+      "farmer": "Organic & Earthy (Accessible, Large-Touch, High-Contrast)"
+    }
+  },
+  "typography": {
+    "font_family": {
+      "heading": "Chivo, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+      "h2": "text-3xl md:text-4xl font-semibold tracking-tight",
+      "h3": "text-2xl font-semibold",
+      "body_lg": "text-lg leading-relaxed",
+      "body": "text-base leading-relaxed",
+      "caption": "text-sm text-muted-foreground uppercase tracking-wider"
+    },
+    "usage_rules": [
+      "Headings must use 'Chivo'. Do not use Inter for headings.",
+      "Use 'tracking-tight' for all headings larger than 24px.",
+      "Data values (numbers) should use 'font-mono' or tabular-nums for alignment."
+    ]
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#0F5156",
+        "light": "#1B828A",
+        "dark": "#083236",
+        "foreground": "#FFFFFF"
+      },
+      "secondary": {
+        "DEFAULT": "#D4A017",
+        "light": "#FCD34D",
+        "dark": "#926F10",
+        "foreground": "#0F172A"
+      },
+      "background": {
+        "default": "#F8FAFC",
+        "paper": "#FFFFFF",
+        "subtle": "#F1F5F9"
+      },
+      "text": {
+        "primary": "#0F172A",
+        "secondary": "#475569",
+        "muted": "#94A3B8"
+      },
+      "status": {
+        "deficiency_high": "#B91C1C",
+        "deficiency_moderate": "#F59E0B",
+        "sufficient": "#15803D",
+        "info": "#0369A1"
+      }
+    },
+    "gradients": {
+      "heatmap": "from-red-600 via-yellow-400 to-green-600",
+      "subtle_glow": "bg-gradient-to-tr from-primary/5 to-secondary/5"
+    }
+  },
+  "layout": {
+    "spacing_system": "Use 2x standard padding. Minimum p-6 for cards.",
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "grid_modes": {
+      "dashboard_gov": "grid grid-cols-1 md:grid-cols-12 gap-6",
+      "dashboard_farmer": "grid grid-cols-1 md:grid-cols-2 gap-4"
+    },
+    "bento_rules": [
+      "Government: High density. Widgets span 3-4 cols.",
+      "Farmer: Low density. Widgets span full width or half width.",
+      "Never leave 'orphan' grid cells. Use 'col-span-full' for emphasis."
+    ]
+  },
+  "components": {
+    "cards": {
+      "style": "bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all duration-200",
+      "rounded": "rounded-lg",
+      "padding": "p-6"
+    },
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm rounded-md px-6 py-2.5 font-medium transition-transform active:scale-95",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-sm rounded-md px-6 py-2.5 font-medium",
+      "outline": "border-2 border-primary text-primary hover:bg-primary/5 rounded-md px-6 py-2.5 font-medium"
+    },
+    "inputs": {
+      "style": "bg-white border-slate-200 focus:border-primary focus:ring-primary rounded-md h-11"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": "shadow-[0_2px_8px_rgba(15,81,86,0.08)]",
+    "borders": "border border-slate-200",
+    "glass": "backdrop-blur-md bg-white/80 border-white/20 shadow-sm",
+    "texture": "Use subtle grain on dashboard backgrounds to reduce digital harshness."
+  },
+  "images": {
+    "hero_farmer_tech": "https://images.unsplash.com/photo-1635913190231-f525ed18df8d?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "farmer_mobile": "https://images.unsplash.com/photo-1769604031798-91ebd0b08db3?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "farmer_sprayer": "https://images.unsplash.com/photo-1709532390940-5c09fcdf098d?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "crop_millet_plant": "https://images.pexels.com/photos/16977456/pexels-photo-16977456.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "crop_millet_stalks": "https://images.pexels.com/photos/10738421/pexels-photo-10738421.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "crop_general_field": "https://images.unsplash.com/photo-1719020688858-f812336cf7aa?crop=entropy&cs=srgb&fm=jpg&q=85"
+  },
+  "motion": {
+    "transitions": "transition-all duration-300 ease-out",
+    "hover_lift": "hover:-translate-y-1 hover:shadow-lg",
+    "page_enter": "animate-in fade-in slide-in-from-bottom-4 duration-500"
+  },
+  "accessibility": {
+    "contrast": "Ensure text is slate-900 on white, or white on primary-700+. Minimum 4.5:1 ratio.",
+    "focus": "focus:ring-2 focus:ring-offset-2 focus:ring-primary",
+    "semantic_html": "Use <main>, <nav>, <section>, <article> tags appropriately."
+  },
+  "instructions_to_main_agent": [
+    "INSTALL 'lucide-react' for icons.",
+    "INSTALL 'recharts' for charts.",
+    "INSTALL 'leaflet' and 'react-leaflet' for maps.",
+    "Use 'Chivo' font for all headings. Import it from Google Fonts.",
+    "Implement a 'Role Switcher' (Gov/Farmer) that drastically changes the layout density.",
+    "Use the provided image URLs for the landing page and dashboard placeholders.",
+    "Government Dashboard: Use dense tables and complex heatmaps.",
+    "Farmer Dashboard: Use large cards, big buttons, and simple advice.",
+    "Micronutrient Deficiency Map: Use Red (High), Orange (Mod), Green (Low) color scale.",
+    "Ensure the design is mobile-responsive (Stack columns on mobile).",
+    "Use 'sonner' for notifications.",
+    "Use 'clsx' and 'tailwind-merge' for class handling."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for text.",
+    "Do not use 'Inter' for headings.",
+    "Avoid default blue colors. Use the specific Deep Teal (#0F5156).",
+    "Ensure all images have alt text.",
+    "Add 'data-testid' to all interactive elements."
+  ]
+}
