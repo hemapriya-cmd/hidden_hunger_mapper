@@ -366,7 +366,7 @@ async def get_taluk_recommendations(
     return recommendations
 
 
-# Initialize sample data endpoint (for demo)
+# Initialize sample data endpoint (for demo) - No auth required for initialization
 @api_router.post("/init-sample-data")
 async def initialize_sample_data():
     # Check if data already exists
