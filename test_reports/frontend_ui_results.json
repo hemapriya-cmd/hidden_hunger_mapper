@@ -1,0 +1,80 @@
+{
+  "test_summary": {
+    "tests_run": 14,
+    "tests_passed": 10,
+    "success_rate": 71.42857142857143
+  },
+  "test_details": [
+    {
+      "test": "Landing Page Load",
+      "success": true,
+      "details": "Title found: Hidden Hunger Mapper"
+    },
+    {
+      "test": "Value Proposition Cards",
+      "success": true,
+      "details": "Found 4 feature cards"
+    },
+    {
+      "test": "Target User Cards",
+      "success": true,
+      "details": "Government and Farmer user type cards present"
+    },
+    {
+      "test": "CTA Buttons",
+      "success": true,
+      "details": "Get Started and CTA buttons present"
+    },
+    {
+      "test": "Navigate to Login",
+      "success": true,
+      "details": "Login page title: Hidden Hunger Mapper"
+    },
+    {
+      "test": "Login/Register Tabs",
+      "success": true,
+      "details": "Login and Register tabs present"
+    },
+    {
+      "test": "Registration Form",
+      "success": true,
+      "details": "Name input and role select visible in registration"
+    },
+    {
+      "test": "Farmer Role Selection",
+      "success": true,
+      "details": "Area selection appears for farmer role"
+    },
+    {
+      "test": "Taluk Selection",
+      "success": true,
+      "details": "Selected Raichur taluk"
+    },
+    {
+      "test": "Farmer Registration Success",
+      "success": true,
+      "details": "Redirected to dashboard after registration"
+    },
+    {
+      "test": "Farmer Dashboard Load",
+      "success": false,
+      "details": "Dashboard title: Hidden Hunger Mapper"
+    },
+    {
+      "test": "Farmer Dashboard Components",
+      "success": false,
+      "details": "Area health card, deficiency chart, and action card present"
+    },
+    {
+      "test": "Educational Info Cards",
+      "success": false,
+      "details": "Found 0 educational cards"
+    },
+    {
+      "test": "Overall UI Test",
+      "success": false,
+      "details": "Critical error: 'NoneType' object has no attribute 'click'"
+    }
+  ],
+  "timestamp": "2026-02-21T08:19:00"
+}
