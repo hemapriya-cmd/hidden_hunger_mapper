@@ -19,18 +19,16 @@ export const DashboardPage = () => {
   useEffect(() => {
     const initializeData = async () => {
       try {
-        const token = getToken();
-        const response = await axios.post(
-          `${API}/init-sample-data`,
-          {},
-          { headers: { Authorization: `Bearer ${token}` } }
-        );
+        // Initialize sample data without auth
+        const response = await axios.post(`${API}/init-sample-data`);
         
         if (response.data.message) {
           setInitialized(true);
         }
       } catch (error) {
         console.error('Data initialization error:', error);
+        // Even if initialization fails, allow dashboard to load
+        setInitialized(true);
       } finally {
         setLoading(false);
       }
