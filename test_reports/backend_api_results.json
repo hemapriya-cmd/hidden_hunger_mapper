@@ -1,0 +1,118 @@
+{
+  "test_summary": {
+    "tests_run": 18,
+    "tests_passed": 17,
+    "success_rate": 94.44444444444444
+  },
+  "test_details": [
+    {
+      "test": "Root API",
+      "success": true,
+      "details": "Status: 200 | Response keys: ['message']",
+      "timestamp": "2026-02-21T08:18:51.014267"
+    },
+    {
+      "test": "Register Government User",
+      "success": true,
+      "details": "Status: 200 | Response keys: ['access_token', 'token_type', 'user']",
+      "timestamp": "2026-02-21T08:18:51.569753"
+    },
+    {
+      "test": "Register Farmer User",
+      "success": true,
+      "details": "Status: 200 | Response keys: ['access_token', 'token_type', 'user']",
+      "timestamp": "2026-02-21T08:18:51.923312"
+    },
+    {
+      "test": "Invalid Login Credentials",
+      "success": true,
+      "details": "Status: 401 | Response keys: ['detail']",
+      "timestamp": "2026-02-21T08:18:52.051626"
+    },
+    {
+      "test": "Unauthorized Access",
+      "success": false,
+      "details": "Status: 403 | Error: {\"detail\":\"Not authenticated\"}",
+      "timestamp": "2026-02-21T08:18:52.156370"
+    },
+    {
+      "test": "Duplicate Email Registration",
+      "success": true,
+      "details": "Status: 400 | Response keys: ['detail']",
+      "timestamp": "2026-02-21T08:18:52.257412"
+    },
+    {
+      "test": "Get Current User",
+      "success": true,
+      "details": "Status: 200 | Response keys: ['id', 'email', 'name', 'role', 'area', 'created_at']",
+      "timestamp": "2026-02-21T08:18:52.367814"
+    },
+    {
+      "test": "Initialize Sample Data",
+      "success": true,
+      "details": "Status: 200 | Response keys: ['message', 'taluks_added']",
+      "timestamp": "2026-02-21T08:18:52.513244"
+    },
+    {
+      "test": "Get All Deficiencies",
+      "success": true,
+      "details": "Status: 200 | Response keys: List response",
+      "timestamp": "2026-02-21T08:18:52.630043"
+    },
+    {
+      "test": "Verify Sample Data Completeness",
+      "success": true,
+      "details": "All 5 taluks present",
+      "timestamp": "2026-02-21T08:18:52.630681"
+    },
+    {
+      "test": "Get District Stats",
+      "success": true,
+      "details": "Status: 200 | Response keys: ['total_population', 'total_affected', 'average_iron_deficiency', 'average_protein_deficiency', 'average_vitamin_a_deficiency', 'high_severity_taluks', 'moderate_severity_taluks', 'low_severity_taluks']",
+      "timestamp": "2026-02-21T08:18:52.725323"
+    },
+    {
+      "test": "Verify Stats Structure",
+      "success": true,
+      "details": "All required stats fields present",
+      "timestamp": "2026-02-21T08:18:52.725746"
+    },
+    {
+      "test": "Get Raichur Deficiency",
+      "success": true,
+      "details": "Status: 200 | Response keys: ['id', 'taluk', 'iron_deficiency_percent', 'protein_deficiency_percent', 'vitamin_a_deficiency_percent', 'affected_population', 'total_population', 'severity', 'coordinates', 'last_updated']",
+      "timestamp": "2026-02-21T08:18:52.834037"
+    },
+    {
+      "test": "Get Manvi Deficiency",
+      "success": true,
+      "details": "Status: 200 | Response keys: ['id', 'taluk', 'iron_deficiency_percent', 'protein_deficiency_percent', 'vitamin_a_deficiency_percent', 'affected_population', 'total_population', 'severity', 'coordinates', 'last_updated']",
+      "timestamp": "2026-02-21T08:18:52.927096"
+    },
+    {
+      "test": "Get Devadurga Deficiency",
+      "success": true,
+      "details": "Status: 200 | Response keys: ['id', 'taluk', 'iron_deficiency_percent', 'protein_deficiency_percent', 'vitamin_a_deficiency_percent', 'affected_population', 'total_population', 'severity', 'coordinates', 'last_updated']",
+      "timestamp": "2026-02-21T08:18:53.032532"
+    },
+    {
+      "test": "Generate AI Recommendations",
+      "success": true,
+      "details": "Status: 200 | Response keys: ['id', 'taluk', 'recommendations', 'nutrient_rich_crops', 'created_at']",
+      "timestamp": "2026-02-21T08:19:00.209357"
+    },
+    {
+      "test": "AI Response Structure",
+      "success": true,
+      "details": "Contains recommendations and 5 crops",
+      "timestamp": "2026-02-21T08:19:00.209944"
+    },
+    {
+      "test": "Get Raichur Recommendations",
+      "success": true,
+      "details": "Status: 200 | Response keys: List response",
+      "timestamp": "2026-02-21T08:19:00.320113"
+    }
+  ],
+  "timestamp": "2026-02-21T08:19:00.321433"
+}
