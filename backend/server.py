@@ -1,6 +1,14 @@
+from openai import OpenAI
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+ALGORITHM = os.getenv("ALGORITHM")
+ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES"))
 from fastapi import FastAPI, APIRouter, HTTPException, Depends, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
@@ -12,15 +20,14 @@ import uuid
 from datetime import datetime, timezone, timedelta
 import bcrypt
 import jwt
-from emergentintegrations.llm.chat import LlmChat, UserMessage
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
 # MongoDB connection
-mongo_url = os.environ['MONGO_URL']
+mongo_url = "mongodb://localhost:27017"
 client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+db = client["hidden_hunger_db"]
 
 # JWT Configuration
 JWT_SECRET = os.environ.get('JWT_SECRET', 'your-secret-key')
@@ -29,6 +36,9 @@ JWT_EXPIRATION_HOURS = 24 * 7  # 7 days
 
 # Emergent LLM Key
 EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY')
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY")
+openai_client = OpenAI(api_key=OPENAI_API_KEY)
+
 
 # Security
 security = HTTPBearer()
@@ -285,86 +295,55 @@ async def get_district_stats(current_user: Dict = Depends(get_current_user)):
     )
 
 
-# AI-Powered Crop Recommendations
 @api_router.post("/recommendations", response_model=CropRecommendation)
 async def generate_crop_recommendations(
     request: CropRecommendationRequest,
     current_user: Dict = Depends(get_current_user)
 ):
     try:
-        # Create AI prompt
-        prompt = f"""You are an agricultural advisor for Raichur district in Karnataka, India. 
-        
-Based on the following micronutrient deficiency data for {request.taluk} taluk:
-- Iron deficiency: {request.deficiency_profile.get('iron', 0):.1f}%
-- Protein deficiency: {request.deficiency_profile.get('protein', 0):.1f}%
-- Vitamin A deficiency: {request.deficiency_profile.get('vitamin_a', 0):.1f}%
+        prompt = f"""
+Suggest 5 crops for {request.taluk} taluk in Raichur.
+Iron: {request.deficiency_profile.get('iron', 0)}%
+Protein: {request.deficiency_profile.get('protein', 0)}%
+Vitamin A: {request.deficiency_profile.get('vitamin_a', 0)}%
 
-Provide practical, actionable crop recommendations that:
-1. Address these specific nutrient deficiencies
-2. Are suitable for Raichur's semi-arid climate
-3. Are economically viable for local farmers
-4. Include both food crops and cash crops
+Give short explanation.
+"""
 
-Format your response in a clear, structured way with:
-- Top 5 recommended nutrient-rich crops
-- Brief explanation (2-3 sentences) of how each crop addresses the deficiencies
-- Simple cultivation tips for Raichur region
-
-Keep the language simple and practical for farmers."""
-
-        # Initialize AI chat
-        chat = LlmChat(
-            api_key=EMERGENT_LLM_KEY,
-            session_id=f"crop_rec_{request.taluk}_{datetime.now().timestamp()}",
-            system_message="You are an expert agricultural advisor specializing in nutrition-focused farming in semi-arid regions of India."
+        response = openai_client.chat.completions.create(
+            model="gpt-4.1-mini",
+            messages=[
+                {"role": "system", "content": "You are an expert agricultural advisor."},
+                {"role": "user", "content": prompt}
+            ]
         )
-        chat.with_model("openai", "gpt-4o")
-        
-        # Get AI response
-        user_message = UserMessage(text=prompt)
-        ai_response = await chat.send_message(user_message)
-        
-        # Extract crop names from response (simple parsing)
-        common_nutrient_crops = [
-            "Finger Millet (Ragi)", "Pearl Millet (Bajra)", "Sorghum (Jowar)",
-            "Legumes (Pulses)", "Spinach", "Moringa", "Amaranth", "Groundnut"
+
+        ai_text = response.choices[0].message.content
+
+        nutrient_crops = [
+            "Ragi",
+            "Jowar",
+            "Bajra",
+            "Spinach",
+            "Groundnut"
         ]
-        
+
         recommendation = CropRecommendation(
             taluk=request.taluk,
-            recommendations=ai_response,
-            nutrient_rich_crops=common_nutrient_crops[:5]
+            recommendations=ai_text,
+            nutrient_rich_crops=nutrient_crops
         )
-        
-        # Save to database
+
         rec_doc = recommendation.model_dump()
-        rec_doc['created_at'] = rec_doc['created_at'].isoformat()
+        rec_doc["created_at"] = rec_doc["created_at"].isoformat()
+
         await db.recommendations.insert_one(rec_doc)
-        
+
         return recommendation
-        
+
     except Exception as e:
         logger.error(f"Error generating recommendations: {str(e)}")
-        raise HTTPException(status_code=500, detail=f"Failed to generate recommendations: {str(e)}")
-
-
-@api_router.get("/recommendations/{taluk}", response_model=List[CropRecommendation])
-async def get_taluk_recommendations(
-    taluk: str,
-    current_user: Dict = Depends(get_current_user)
-):
-    recommendations = await db.recommendations.find(
-        {"taluk": taluk},
-        {"_id": 0}
-    ).sort("created_at", -1).limit(5).to_list(5)
-    
-    for rec in recommendations:
-        if isinstance(rec.get('created_at'), str):
-            rec['created_at'] = datetime.fromisoformat(rec['created_at'])
-    
-    return recommendations
-
+        raise HTTPException(status_code=500, detail=str(e))
 
 # Initialize sample data endpoint (for demo) - No auth required for initialization
 @api_router.post("/init-sample-data")
